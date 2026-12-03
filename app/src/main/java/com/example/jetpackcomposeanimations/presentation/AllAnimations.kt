@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.jetpackcomposeanimations.presentation.button_animation.fab_animation.ExpandableFAB
+import com.example.jetpackcomposeanimations.presentation.list_animation.ReorderAnimation
 import com.example.jetpackcomposeanimations.presentation.navbar_animation.vertical_nav_item_navbar.VerticalNavItemNavbar
 import com.example.jetpackcomposeanimations.presentation.pager_animation.flip_pager.FlipPagerAnimation
 
@@ -149,6 +150,7 @@ fun AnimationExamplesScreen() {
         }
         var draggedItem by remember { mutableStateOf<String?>(null) }
 
+        ReorderAnimation()
         //ScalingListItemAnimation()
         //DemonSlayerPhotoGallery()
         //SwipeableTextAnimation()       // Swiping text animation
@@ -181,7 +183,7 @@ fun AnimationExamplesScreen() {
         )*/
 
         //Pager animation
-        FlipPagerAnimation()
+        //FlipPagerAnimation()
 
         //************************** Other Animations **************************
         //LuckyWheelScreen()
