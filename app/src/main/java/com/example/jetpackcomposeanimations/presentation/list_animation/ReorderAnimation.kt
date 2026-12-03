@@ -139,6 +139,57 @@ private fun defaultCards() = listOf(
             Color(0xFF08718A)
         ),
         shadowColor = Color(0xFF0D9488)
+    ),
+    InteractiveCard(
+        title = "Royal Amethyst",
+        subtitle = "Encrypted zero-knowledge synchronization",
+        category = "Cloud",
+        statusText = "256 GB Free",
+        icon = "☁️",
+        colors = listOf(
+            Color(0xFF9145ED),
+            Color(0xFF5926BF)
+        ),
+        shadowColor = Color(0xFF9333EA)
+    ),
+
+    InteractiveCard(
+        title = "Golden Amber",
+        subtitle = "Spatial audio lossless studio mastering",
+        category = "Audio",
+        statusText = "Lossless",
+        icon = "🎧",
+        colors = listOf(
+            Color(0xFFF9A825),
+            Color(0xFFE65B08)
+        ),
+        shadowColor = Color(0xFFF59E0B)
+    ),
+
+    InteractiveCard(
+        title = "Cyberpunk Neon",
+        subtitle = "Hardware biometric key & passkeys",
+        category = "Security",
+        statusText = "FIDO2 Active",
+        icon = "🔐",
+        colors = listOf(
+            Color(0xFFD91AB3),
+            Color(0xFF4033D9)
+        ),
+        shadowColor = Color(0xFFC026D3)
+    ),
+
+    InteractiveCard(
+        title = "Lagoon Teal",
+        subtitle = "Distributed edge neural agent runtime",
+        category = "AI Engine",
+        statusText = "120 t/s",
+        icon = "⚡",
+        colors = listOf(
+            Color(0xFF14B8A6),
+            Color(0xFF08718A)
+        ),
+        shadowColor = Color(0xFF0D9488)
     )
 )
 // MARK: - Screen
@@ -194,6 +245,25 @@ fun ReorderAnimation() {
     val anyCardLifted =
         selectedCardId != null || draggingCardId != null
 
+
+    // MARK: - Autoscroll during drag
+    LaunchedEffect(dragCurrentTargetIndex) {
+        if (draggingCardId == null || dragCurrentTargetIndex < 0) return@LaunchedEffect
+
+        val visibleItems = listState.layoutInfo.visibleItemsInfo
+        if (visibleItems.isEmpty()) return@LaunchedEffect
+
+        val firstVisible = visibleItems.first().index
+        val lastVisible = visibleItems.last().index
+
+        when {
+            dragCurrentTargetIndex <= firstVisible + 1 ->
+                listState.animateScrollToItem((dragCurrentTargetIndex - 1).coerceAtLeast(0))
+
+            dragCurrentTargetIndex >= lastVisible - 1 ->
+                listState.animateScrollToItem((dragCurrentTargetIndex + 1).coerceAtMost(cards.lastIndex))
+        }
+    }
 
     fun finishDrag() {
         val source = dragSourceIndex
