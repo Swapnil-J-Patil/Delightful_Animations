@@ -247,23 +247,23 @@ fun ReorderAnimation() {
 
 
     // MARK: - Autoscroll during drag
-//    LaunchedEffect(dragCurrentTargetIndex) {
-//        if (draggingCardId == null || dragCurrentTargetIndex < 0) return@LaunchedEffect
-//
-//        val visibleItems = listState.layoutInfo.visibleItemsInfo
-//        if (visibleItems.isEmpty()) return@LaunchedEffect
-//
-//        val firstVisible = visibleItems.first().index
-//        val lastVisible = visibleItems.last().index
-//
-//        when {
-//            dragCurrentTargetIndex <= firstVisible + 1 ->
-//                listState.animateScrollToItem((dragCurrentTargetIndex - 1).coerceAtLeast(0))
-//
-//            dragCurrentTargetIndex >= lastVisible - 1 ->
-//                listState.animateScrollToItem((dragCurrentTargetIndex + 1).coerceAtMost(cards.lastIndex))
-//        }
-//    }
+    LaunchedEffect(dragCurrentTargetIndex) {
+        if (draggingCardId == null || dragCurrentTargetIndex < 0) return@LaunchedEffect
+
+        val visibleItems = listState.layoutInfo.visibleItemsInfo
+        if (visibleItems.isEmpty()) return@LaunchedEffect
+
+        val firstVisible = visibleItems.first().index
+        val lastVisible = visibleItems.last().index
+
+        when {
+            dragCurrentTargetIndex <= firstVisible + 1 ->
+                listState.animateScrollToItem((dragCurrentTargetIndex - 1).coerceAtLeast(0))
+
+            dragCurrentTargetIndex >= lastVisible - 1 ->
+                listState.animateScrollToItem((dragCurrentTargetIndex + 1).coerceAtMost(cards.lastIndex))
+        }
+    }
 
     fun finishDrag() {
         val source = dragSourceIndex
